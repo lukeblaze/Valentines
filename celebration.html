@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YES! 🎉</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', cursive;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 50%, #ff6b6b 100%);
+            min-height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .celebration-container {
+            text-align: center;
+            z-index: 10;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 4em;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+            margin-bottom: 30px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .emoji-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .emoji {
+            position: absolute;
+            font-size: 60px;
+            animation-timing-function: ease-in-out;
+            animation-iteration-count: infinite;
+        }
+
+        @keyframes dance1 {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-30px) rotate(10deg);
+            }
+            75% {
+                transform: translateY(-20px) rotate(-10deg);
+            }
+        }
+
+        @keyframes dance2 {
+            0%, 100% {
+                transform: translateX(0) scale(1);
+            }
+            50% {
+                transform: translateX(20px) scale(1.2);
+            }
+        }
+
+        @keyframes dance3 {
+            0%, 100% {
+                transform: rotate(0deg) translateY(0);
+            }
+            33% {
+                transform: rotate(120deg) translateY(-25px);
+            }
+            66% {
+                transform: rotate(240deg) translateY(-15px);
+            }
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-40px);
+            }
+        }
+
+        @keyframes wiggle {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            25% {
+                transform: rotate(15deg);
+            }
+            75% {
+                transform: rotate(-15deg);
+            }
+        }
+
+        .message {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            font-size: 2em;
+            color: #e74c3c;
+            margin-top: 20px;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .hidden {
+            opacity: 0;
+        }
+
+        .fade-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: black;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 2s ease-in-out;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .fade-overlay.active {
+            opacity: 1;
+        }
+
+        .final-message {
+            color: white;
+            font-size: 3em;
+            font-family: 'Comic Sans MS', cursive;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .final-message.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="emoji-container" id="emojiContainer"></div>
+    
+    <div class="celebration-container">
+        <h1>🎉 YAYYY! 🎉</h1>
+        <div class="message" id="message1">
+            I knew you'd say yes, Pookie! 💕<br>
+            Happy Valentine's Day! ❤️
+        </div>
+        <div class="message hidden" id="message2" style="display: none;">
+            You make every day feel like magic ✨<br>
+            You're my sunshine on cloudy days ☀️<br>
+            With you, every moment is special 💫
+        </div>
+        <div class="message hidden" id="message3" style="display: none;">
+            Your smile lights up my world 🌟<br>
+            You're the best thing that ever happened to me 🎁<br>
+            Every second with you is a treasure 💎
+        </div>
+        <div class="message hidden" id="message4" style="display: none;">
+            You make my heart skip a beat 💓<br>
+            I fall for you more every single day 🌹<br>
+            You're my dream come true 🌈
+        </div>
+        <div class="message hidden" id="message5" style="display: none;">
+            With you, I've found my forever 💍<br>
+            You complete me in every way 🧩<br>
+            You're my everything, my always 💞
+        </div>
+        <div class="message hidden" id="message6" style="display: none;">
+            I love you, you are the best! 💖<br>
+            Today, tomorrow, and always 🌺<br>
+            Forever yours 💝
+        </div>
+    </div>
+
+    <div class="fade-overlay" id="fadeOverlay">
+        <div class="final-message" id="finalMessage">See you then 💕</div>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="celebrationMusic">
+        <source src="Alex Warren - Ordinary (Official Video) [u2ah9tWTkmk].mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Emoji sets for different moods
+        const happyEmojis = ['😊', '🥰', '😍', '💕', '💖', '💗', '💓', '💝', '💘', '❤️'];
+        const sparkleEmojis = ['✨', '⭐', '🌟', '💫', '🎉', '🎊', '🌹', '💐', '🌺', '🌸'];
+        const romanticEmojis = ['💑', '💏', '👩‍❤️‍👨', '💍', '💒', '🥂', '🍾', '🎁', '💌', '🎈'];
+        
+        const animations = ['dance1', 'dance2', 'dance3', 'spin', 'bounce', 'wiggle'];
+        const container = document.getElementById('emojiContainer');
+        const fadeOverlay = document.getElementById('fadeOverlay');
+        const finalMessage = document.getElementById('finalMessage');
+        const music = document.getElementById('celebrationMusic');
+        
+        const messages = [
+            document.getElementById('message1'),
+            document.getElementById('message2'),
+            document.getElementById('message3'),
+            document.getElementById('message4'),
+            document.getElementById('message5'),
+            document.getElementById('message6')
+        ];
+        
+        let currentMessageIndex = 0;
+
+        // Function to create emojis with specific set
+        function createEmojis(emojiSet, count = 20) {
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const emoji = document.createElement('div');
+                    emoji.className = 'emoji';
+                    emoji.innerHTML = emojiSet[Math.floor(Math.random() * emojiSet.length)];
+                    emoji.style.left = Math.random() * 100 + '%';
+                    emoji.style.top = Math.random() * 100 + '%';
+                    emoji.style.animationName = animations[Math.floor(Math.random() * animations.length)];
+                    emoji.style.animationDuration = (Math.random() * 2 + 1) + 's';
+                    emoji.style.animationDelay = Math.random() * 2 + 's';
+                    container.appendChild(emoji);
+                }, i * 50);
+            }
+        }
+
+        // Function to clear emojis
+        function clearEmojis() {
+            const emojis = container.querySelectorAll('.emoji');
+            emojis.forEach(emoji => {
+                emoji.style.transition = 'opacity 1s';
+                emoji.style.opacity = '0';
+                setTimeout(() => emoji.remove(), 1000);
+            });
+        }
+
+        // Function to switch message
+        function switchMessage(fromIndex, toIndex) {
+            if (messages[fromIndex]) {
+                messages[fromIndex].classList.add('hidden');
+                setTimeout(() => {
+                    messages[fromIndex].style.display = 'none';
+                    if (messages[toIndex]) {
+                        messages[toIndex].style.display = 'block';
+                        setTimeout(() => {
+                            messages[toIndex].classList.remove('hidden');
+                        }, 50);
+                    }
+                }, 1000);
+            }
+        }
+
+        // Initial happy emojis
+        createEmojis(happyEmojis, 25);
+
+        // Play music only if coming from Yes button
+        if (sessionStorage.getItem('startCelebrationMusic') === 'true') {
+            sessionStorage.removeItem('startCelebrationMusic');
+            music.play().catch(error => {
+                console.log('Music playback failed:', error);
+                document.addEventListener('click', () => {
+                    music.play();
+                }, { once: true });
+            });
+        }
+
+        // Message transitions and emoji changes based on song timing
+        // Adjust these timings based on the actual song length and mood changes
+        const transitions = [
+            { time: 10, message: 1, emojiSet: sparkleEmojis },      // 10s
+            { time: 30, message: 2, emojiSet: happyEmojis },        // 30s
+            { time: 50, message: 3, emojiSet: romanticEmojis },     // 50s
+            { time: 70, message: 4, emojiSet: sparkleEmojis },      // 70s
+            { time: 90, message: 5, emojiSet: happyEmojis }         // 90s
+        ];
+
+        music.addEventListener('timeupdate', () => {
+            const currentTime = music.currentTime;
+            
+            // Check for transitions
+            transitions.forEach(transition => {
+                if (currentTime >= transition.time && currentTime < transition.time + 0.5) {
+                    if (currentMessageIndex < transition.message) {
+                        switchMessage(currentMessageIndex, transition.message);
+                        currentMessageIndex = transition.message;
+                        clearEmojis();
+                        setTimeout(() => createEmojis(transition.emojiSet, 25), 1000);
+                    }
+                }
+            });
+            
+            // Fade to black 5 seconds before end
+            if (music.duration - currentTime <= 5 && music.duration - currentTime > 4.5) {
+                fadeOverlay.classList.add('active');
+                setTimeout(() => {
+                    finalMessage.classList.add('show');
+                }, 2000);
+            }
+        });
+
+        // When music ends
+        music.addEventListener('ended', () => {
+            if (!fadeOverlay.classList.contains('active')) {
+                fadeOverlay.classList.add('active');
+                setTimeout(() => {
+                    finalMessage.classList.add('show');
+                }, 2000);
+            }
+        });
+    </script>
+</body>
+</html>
